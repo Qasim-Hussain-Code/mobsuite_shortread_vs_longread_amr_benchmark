@@ -1,5 +1,7 @@
 #!/bin/bash
-# step 03 in a retry loop; it caches each isolate, so a kill costs one isolate
+# run step 03, start it again if it dies
+# it saves each isolate as it goes
+# usage: bash env/run_03_with_retries.sh [manifest] [outdir]
 MAN=${1:-data/manifest.tsv}; OUT=${2:-results/tables}
 for i in $(seq 1 20); do
   echo "=== attempt $i $(date +%T)"

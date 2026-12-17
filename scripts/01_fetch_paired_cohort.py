@@ -1,20 +1,7 @@
 #!/usr/bin/env python3
-"""Step 01: fetch the paired cohort and write data/manifest.tsv.
-
-Each isolate gets two files:
-  data/truth/<iso>.fna  closed long-read/hybrid genome, one record per replicon
-  data/draft/<iso>.fna  Illumina-only Unicycler assembly of the same isolate
-
-Sources (both Unicycler short-read drafts, so the test input is uniform):
-  PlasEval (Zenodo 10.5281/zenodo.13117709): E. coli, hybrid + short-read FASTA
-  plASgraph2 datasets (GitHub fmfi-compbio/plasgraph2-datasets): short-read
-    Unicycler GFA; the truth is the NCBI 'Complete Genome' of the same BioSample
-
-An isolate is kept only if every truth replicon is circular and the largest
-replicon (the chromosome) is >= 1 Mb. Plain standard library on purpose.
-
-usage: python scripts/01_fetch_paired_cohort.py --mode pilot|full
-"""
+# step 01: download the isolates and write the manifest
+# every isolate gets a closed genome and a draft
+# usage: python scripts/01_fetch_paired_cohort.py --mode pilot|full
 import argparse, csv, gzip, hashlib, io, json, os, random, sys, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
@@ -32,7 +19,7 @@ SPECIES = {"Escherichia coli": "Ecoli", "Klebsiella pneumoniae": "Kpneumoniae",
            "Salmonella enterica": "Senterica", "Acinetobacter baumannii": "Abaumannii",
            "Enterococcus faecium": "Efaecium"}
 ENTEROBACTERIACEAE = {"Ecoli", "Kpneumoniae", "Senterica"}
-# pilot: 20 isolates spread over all five species
+# 20 isolates over the five species
 PILOT_N = {"Ecoli": 6, "Kpneumoniae": 6, "Senterica": 4, "Abaumannii": 3, "Efaecium": 1}
 FULL_CAP = 150
 
@@ -46,7 +33,7 @@ def sha256(path):
 
 
 def fetch(url, dest, tries=10):
-    """Download once; later runs reuse the file (its hash goes in the manifest)."""
+    # download once and keep it
     dest = Path(dest)
     if dest.exists() and dest.stat().st_size > 0:
         return dest
@@ -101,7 +88,7 @@ def write_fasta(path, records):
                 out.write(seq[i:i + 80] + "\n")
 
 
-# ---- candidate lists -------------------------------------------------------
+################## candidate isolates ##################
 
 def plaseval_candidates():
     table = fetch(PLASEVAL_CSV, RAW / "plaseval" / "Ecoli_samples.csv")
@@ -155,7 +142,7 @@ def plasgraph2_candidates():
     return out
 
 
-# ---- per-isolate materialisation -----------------------------------------
+################## write the fasta files ##################
 
 def plaseval_files(c):
     zpath = fetch(PLASEVAL_ZIP, RAW / "plaseval" / "Ecoli_assemblies.zip")
@@ -210,7 +197,8 @@ def plasgraph2_files(c):
 
 
 def validate_truth(truth):
-    """Largest replicon is the chromosome; every replicon must be circular."""
+    # biggest replicon is the chromosome
+    # all of them must be circular
     truth = sorted(truth, key=lambda r: -len(r["seq"]))
     problems = []
     if len(truth[0]["seq"]) < 1_000_000:
@@ -236,8 +224,8 @@ def main():
     cands += [c for c in plasgraph2_candidates() if c["biosample"] not in pe_biosamples]
     cands.sort(key=lambda c: (c["species"], c["biosample"]))
 
-    # one fixed shuffle per species; pilot = the first PILOT_N of each, the
-    # full cohort walks further down the same order, so the pilot is nested in it
+    # shuffle each species once, fixed seed
+    # the pilot is the start of it
     rng = random.Random(SEED)
     by_sp = {}
     for c in cands:
@@ -246,7 +234,7 @@ def main():
         rng.shuffle(by_sp[sp])
 
     if args.mode == "full" and args.prefetch_jobs > 1:
-        # the line here is slow per connection; fill the download cache in parallel
+        # our connection is slow, so parallel
         from concurrent.futures import ThreadPoolExecutor
         pg2 = [c for c in cands if c["source"] == "plASgraph2"]
         jobs = [(PG2_BASE + f"{c['pg2_dataset']}/{c['source_id']}-u.gfa.gz",
@@ -301,7 +289,7 @@ def main():
             print(f"WARNING: only {n_ok} valid {sp} isolates", file=sys.stderr)
 
     if args.mode == "full" and len(kept) > FULL_CAP:
-        # trim the largest species from the tail of its shuffled order
+        # drop from the end of the biggest
         while len(kept) > FULL_CAP:
             counts = {}
             for k in kept:

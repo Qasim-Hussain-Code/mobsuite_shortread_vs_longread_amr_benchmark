@@ -1,29 +1,9 @@
 #!/usr/bin/env python3
-"""Step 03: score how short-read MOB-recon distorts the AMR picture.
-
-Inputs per isolate come from step 02 (work/<iso>/). Truth = closed genome.
-
-Containment, on exact canonical 21-mer sets (the quantity Mash screen
-estimates, computed exactly here):
-  CR(B,P) = |K(B) & K(P)| / |K(P)|   share of truth plasmid P found in bin B
-  CA(B,P) = |K(B) & K(P)| / |K(B)|   share of bin B that comes from P
-  tau = 0.80
-
-Per truth plasmid P (bins = MOB-recon plasmid clusters of the draft):
-  correct_single_unit  best bin has CR >= tau and CA >= tau
-  merge                best bin has CR >= tau, CA < tau, the excess is mostly other plasmids
-  hybrid               best bin has CR >= tau, CA < tau, the excess is mostly chromosome
-  split                >= 2 bins each hold >= 10% of P and no bin reaches CR >= tau
-  partial              one bin holds 20-80% of P, rest chromosome/unbinned
-  missed               no bin holds >= 20% of P
-Per predicted bin B:
-  single_contig_FP / multi_contig_FP   >= tau of B's k-mers are chromosome-only
-  correct / broken                     CR and CA vs its best-matching plasmid
-
-Writes to --outdir: plasmid_outcomes.tsv, bin_outcomes.tsv (with the
-short-read features used in step 04), arg_localization.tsv,
-mdr_colocalization.tsv, mobility_concordance.tsv, summary.tsv
-"""
+# step 03: short read bins against the closed genomes
+# exact 21-mer sets, like mash screen
+# CR is how much of a plasmid a bin holds
+# CA is how much of the bin is that plasmid
+# usage: python scripts/03_score_amr_risk_distortion.py --manifest data/manifest.tsv
 import argparse, sys
 from pathlib import Path
 
@@ -36,7 +16,18 @@ from amrbench_lib import (ROOT, TAU, count_is_elements, has_marker, kmers, n50, 
                           read_mobtyper, read_paf)
 
 SPLIT_MIN, MISSED_MAX = 0.10, 0.20
-REFDB_MAX = 0.001  # truth plasmid this close to a MOB-suite DB entry counts as "in the DB"
+REFDB_MAX = 0.001  # this close counts as in the database
+
+
+def wilson(hits, n, z=1.96):
+    # wilson interval, it behaves near 0 and 1
+    if n == 0:
+        return (np.nan, np.nan)
+    p = hits / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return ((c - half) / d, (c + half) / d)
 
 
 def size_class(n):
@@ -44,7 +35,7 @@ def size_class(n):
 
 
 def bin_key(sample_id):
-    # mobtyper_results sample_id from mob_recon looks like '<sample>:<cluster>'
+    # mob_recon writes it as sample:cluster
     return sample_id.split(":")[-1]
 
 
@@ -57,7 +48,8 @@ def score_isolate(row):
     chrom_name = [n for n in truth if rep[n] == "chromosome"][0]
     plasmids = [n for n in truth if rep[n] != "chromosome"]
 
-    # ---- draft compartments from MOB-recon
+    ################## where the draft puts each contig ##################
+    # chromosome, a plasmid bin, or left out
     cr = read_contig_report(w / "draft" / "mob_recon" / "contig_report.txt")
     cr["contig"] = cr["contig_id"].str.split().str[0]
     compart = {c: "unbinned" for c in draft}
@@ -72,21 +64,23 @@ def score_isolate(row):
     for c, b in binof.items():
         bins.setdefault(b, []).append(c)
 
-    # ---- k-mer sets
+    ################## k-mer sets ##################
+    # the closed replicons, and every bin
     kp = {p: kmers(truth[p], circular=True) for p in plasmids}
     kchrom = kmers(truth[chrom_name], circular=True)
     kplas_all = np.unique(np.concatenate(list(kp.values()))) if kp else np.empty(0, np.uint64)
     kchrom_only = np.setdiff1d(kchrom, kplas_all, assume_unique=True)
     kb = {b: np.unique(np.concatenate([kmers(draft[c]) for c in cs])) for b, cs in bins.items()}
 
-    # ---- truth ARGs and draft ARGs
+    ################## amr genes ##################
+    # truth and draft
     targ = read_amrfinder(w / "truth" / "amrfinder.tsv")
     targ["replicon"] = targ["Contig id"].map(rep)
     darg = read_amrfinder(w / "draft" / "amrfinder.tsv")
     darg["compartment"] = darg["Contig id"].map(compart).fillna("unbinned")
     darg["bin"] = darg["Contig id"].map(binof)
 
-    # link each draft ARG to a truth ARG through the contig alignment
+    # pair them up through the contig alignment
     paf = read_paf(w / "draft" / "contigs_vs_truth.paf")
     targ["matched"] = False
     darg["truth_idx"] = -1
@@ -127,9 +121,8 @@ def score_isolate(row):
     arg_df = pd.DataFrame(arg_rows, columns=["isolate", "gene", "amr_class", "truth_replicon", "truth_compartment",
                                              "draft_compartment", "draft_bin", "status"])
 
-    # ---- truth plasmid mobility (MOB-typer on the closed replicon)
-    # mash distance of the closed plasmid to its nearest MOB-suite DB entry:
-    # ~0 means the plasmid (or a near copy) is already in the reference DB
+    ################## mobility of the closed plasmids ##################
+    # near zero, mob-suite knows it already
     tmob, tdist = {}, {}
     for p in plasmids:
         f = w / "truth" / "plasmids" / f"{rep[p]}.mobtyper.txt"
@@ -139,7 +132,8 @@ def score_isolate(row):
     dmob = read_mobtyper(w / "draft" / "mob_recon" / "mobtyper_results.txt")
     dmob_by_bin = {bin_key(s): r for s, (_, r) in zip(dmob["sample_id"], dmob.iterrows())} if len(dmob) else {}
 
-    # ---- per-plasmid outcome
+    ################## what happened to each plasmid ##################
+    # correct, split, merged, mixed or missed
     plas_rows = []
     best_bin_of = {}
     for p in plasmids:
@@ -177,7 +171,8 @@ def score_isolate(row):
                               draft_mobility=dm["predicted_mobility"] if dm is not None else "not_recovered"))
     plas_df = pd.DataFrame(plas_rows)
 
-    # ---- per-bin outcome + short-read features
+    ################## what each bin is ##################
+    # and what short reads show
     is_counts = count_is_elements(read_is_blast(w / "draft" / "is_blast.tsv"))
     asm_n50 = n50([len(s) for s in draft.values()])
     bin_rows = []
@@ -196,7 +191,7 @@ def score_isolate(row):
             outcome = "broken"
         bargs = darg[darg["bin"] == b]
         n_chrom_arg_in_bin = int(sum(targ.at[j, "replicon"] == "chromosome" for j in bargs.truth_idx if j >= 0))
-        # ARGs of the matching truth plasmid that ended up outside this bin
+        # genes of this plasmid that landed elsewhere
         lost = 0
         if p_star is not None and CA >= 0.5:
             a = arg_df[arg_df.truth_replicon == rep[p_star]]
@@ -232,7 +227,8 @@ def score_isolate(row):
         bin_df["broken_or_arg_misattributed"] = ((bin_df.bin_outcome != "correct") | (bin_df.n_chrom_args_in_bin > 0)
                                                  | (bin_df.n_plasmid_args_lost > 0)).astype(int)
 
-    # ---- MDR co-localisation per truth plasmid with >= 2 ARGs detected in the draft
+    ################## multi drug plasmids ##################
+    # are their genes still together
     mdr_rows = []
     for p in plasmids:
         a = arg_df[(arg_df.truth_replicon == rep[p]) & (arg_df.status != "not_detected_in_draft")]
@@ -257,7 +253,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     man = pd.read_csv(a.manifest, sep="\t", dtype=str)
     names = ["plasmid_outcomes", "bin_outcomes", "arg_localization", "mdr_colocalization"]
-    # one isolate at a time, cached, so a long run can be stopped and resumed
+    # one isolate at a time
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
     for _, r in man.iterrows():
@@ -280,7 +276,7 @@ def main():
     for df, name in [(plas, "plasmid_outcomes"), (bins, "bin_outcomes"), (args, "arg_localization"), (mdr, "mdr_colocalization")]:
         df.to_csv(out / f"{name}.tsv", sep="\t", index=False, float_format="%.6g", lineterminator="\n")
 
-    # mobility concordance among recovered plasmids
+    # mobility calls, recovered plasmids only
     rec = plas[plas.draft_mobility != "not_recovered"]
     mob = pd.crosstab(rec.truth_mobility, rec.draft_mobility)
     mob.to_csv(out / "mobility_concordance.tsv", sep="\t", lineterminator="\n")
@@ -308,6 +304,15 @@ def main():
         *[(f"correct_single_unit_rate_refdb{k}", round((g.outcome == "correct_single_unit").mean(), 4))
           for k, g in plas.groupby("truth_in_refdb")],
     ]
+    # a 95 per cent interval for each headline rate
+    for name, hits, n in [("correct_single_unit", (plas.outcome == "correct_single_unit").sum(), len(plas)),
+                          ("arg_compartmentalization_error", (pl_det.status != "correct_plasmid").sum(), len(pl_det)),
+                          ("chromosomal_arg_false_plasmid", (ch_det.status == "chromosomal_arg_to_plasmid").sum(), len(ch_det)),
+                          ("mdr_colocalization_breakup", mdr.breakup.sum() if len(mdr) else 0, len(mdr)),
+                          ("mobility_discordance", (rec.truth_mobility != rec.draft_mobility).sum(), len(rec))]:
+        lo, hi = wilson(int(hits), int(n))
+        summ += [(f"{name}_rate_lo95", round(lo, 4)), (f"{name}_rate_hi95", round(hi, 4)),
+                 (f"{name}_n", int(n)), (f"{name}_hits", int(hits))]
     pd.DataFrame(summ, columns=["metric", "value"]).to_csv(out / "summary.tsv", sep="\t", index=False, lineterminator="\n")
     print(pd.DataFrame(summ, columns=["metric", "value"]).to_string(index=False))
 

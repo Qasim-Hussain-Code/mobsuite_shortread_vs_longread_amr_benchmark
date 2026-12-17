@@ -1,5 +1,5 @@
-"""Shared helpers: FASTA/k-mer code and parsers for MOB-suite, AMRFinderPlus,
-minimap2 PAF and the IS blast table. Imported by steps 03-06."""
+# helpers shared by steps 03 to 06
+# k-mer code, and readers for the tool output
 from pathlib import Path
 
 import numpy as np
@@ -31,15 +31,14 @@ def read_fasta(path):
 
 
 def kmers(seq, circular=False, k=K):
-    """Sorted unique canonical k-mers as uint64 (2 bits per base).
-    Windows with a non-ACGT base are dropped. Circular sequences get the
-    k-1 wrap-around k-mers too."""
+    # sorted canonical k-mers, two bits a base
     if circular and len(seq) >= k:
         seq = seq + seq[:k - 1]
     a = _CODE[np.frombuffer(seq.encode(), dtype=np.uint8)]
     n = len(a) - k + 1
     if n <= 0:
         return np.empty(0, dtype=np.uint64)
+    # drop any window with an N
     bad = (a == 4).astype(np.int32)
     badwin = np.convolve(bad, np.ones(k, dtype=np.int32), "valid") > 0
     a64 = np.where(a == 4, 0, a).astype(np.uint64)
@@ -67,7 +66,7 @@ def n50(lengths):
     return 0
 
 
-# ---- tool outputs ---------------------------------------------------------
+################## tool output ##################
 
 def read_contig_report(path):
     df = pd.read_csv(path, sep="\t", dtype=str)
@@ -86,14 +85,13 @@ def has_marker(value):
 
 
 def read_amrfinder(path):
-    """Acquired AMR genes only: Type == AMR and Subtype == AMR (point
-    mutations and stress/virulence genes are excluded). INTERNAL_STOP
-    calls are dropped (disrupted gene, same rule for truth and draft).
-    Handles the AMRFinderPlus 3.x and 4.x column names."""
+    # acquired genes only, no point mutations
     df = pd.read_csv(path, sep="\t", dtype=str)
+    # names changed between version 3 and 4
     ren = {"Gene symbol": "Element symbol", "Sequence name": "Element name",
            "Element type": "Type", "Element subtype": "Subtype"}
     df = df.rename(columns={k: v for k, v in ren.items() if k in df.columns})
+    # an internal stop means a broken gene
     df = df[(df["Type"] == "AMR") & (df["Subtype"] == "AMR") & (df["Method"] != "INTERNAL_STOP")].copy()
     df["Start"] = df["Start"].astype(int)
     df["Stop"] = df["Stop"].astype(int)
@@ -123,8 +121,8 @@ def read_is_blast(path):
 
 
 def count_is_elements(hits, min_frac=0.5):
-    """Number of distinct IS/transposon hits per contig: hits covering >= half
-    of the element, overlapping hits on the same contig merged into one."""
+    # IS and transposon hits a contig carries
+    # hits over half the element, overlaps merged
     h = hits[hits["length"] >= min_frac * hits["slen"]].copy()
     out = {}
     for q, g in h.groupby("q"):

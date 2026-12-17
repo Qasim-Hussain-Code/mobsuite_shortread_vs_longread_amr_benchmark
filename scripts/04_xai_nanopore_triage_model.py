@@ -1,21 +1,8 @@
 #!/usr/bin/env python3
-"""Step 04: explainable Nanopore triage model.
-
-Target: broken_or_arg_misattributed (per predicted MOB-recon plasmid bin,
-from step 03). Features: only what the Illumina draft + MOB-suite show.
-
-Folds (written to results/tables/cv_folds.tsv before any model is fit):
-  - isolates in the same clonal group (draft MinHash Jaccard >= 0.95) stay together
-  - groups dealt to 5 folds, species-balanced, 5 repeats
-  - a training bin is purged when its MOB cluster also occurs in the test fold
-So every split is isolate-, clone- and MOB-cluster-disjoint.
-
-Audits:
-  1. length+GC vs triage features vs combined, 3 model families
-  2. leave-one-species-out (clusters shared with the held-out species purged)
-  3. 100 label permutations of the best combined model
-  4. SHAP on the tree model + Nanopore triage operating curve
-"""
+# step 04: which bins to sequence again on nanopore
+# the model only sees the short read draft
+# folds written out before any model
+# usage: python scripts/04_xai_nanopore_triage_model.py --manifest data/manifest.tsv
 import argparse, json, sys
 from pathlib import Path
 
@@ -49,11 +36,12 @@ def models():
     }
 
 
-# ---- clonal groups from MinHash sketches of the drafts -----------------------
+################## clonal groups ##################
+# near identical isolates stay together
 
 def sketch(path, s=2000):
-    # bottom-s of a union = bottom-s of the per-contig bottom-s sets, so go
-    # contig by contig and never hold every k-mer of the genome at once
+    # contig by contig, same answer
+    # never a whole genome at once
     keep = []
     for x in read_fasta(path).values():
         if len(x) < 21:
@@ -126,8 +114,8 @@ def cv_oof(bins, folds, feats, make, rep, y=None):
 
 
 def triage_curve(bins, score, label="model"):
-    """Rank isolates by their highest bin risk; re-sequence the top fraction;
-    report the share of all positive (broken/misattributed) bins recovered."""
+    # rank the isolates by their worst bin
+    # how many errors the top ones catch
     d = bins.assign(score=score)
     iso = d.groupby("isolate").agg(risk=("score", "max"), errors=(Y, "sum")).sort_values("risk", ascending=False)
     tot = iso.errors.sum()
@@ -159,7 +147,8 @@ def main():
     folds = make_folds(bins, grp)
     folds.to_csv(T / "cv_folds.tsv", sep="\t", index=False, lineterminator="\n")
 
-    # audit 1: feature sets x model families
+    ################## audit 1 ##################
+    # feature sets against model families
     rows, oof_store = [], {}
     for fs, feats in FEATURE_SETS.items():
         for mn, make in models().items():
@@ -173,7 +162,11 @@ def main():
     cvs = cv.groupby(["feature_set", "model"]).agg(auroc_mean=("auroc", "mean"), auroc_sd=("auroc", "std"),
                                                    auprc_mean=("auprc", "mean"), auprc_sd=("auprc", "std")).reset_index()
     cvs["prevalence"] = bins[Y].mean()
-    # paired gain over length+GC, per repeat
+    # spread over the repeats
+    q = cv.groupby(["feature_set", "model"]).auroc.quantile([0.025, 0.975]).unstack()
+    cvs = cvs.merge(q.rename(columns={0.025: "auroc_lo95", 0.975: "auroc_hi95"}).reset_index(),
+                    on=["feature_set", "model"])
+    # gain over length and GC
     base = cv[cv.feature_set == "length_GC"].set_index(["model", "repeat"])
     for fs in ["triage_only", "combined"]:
         d = cv[cv.feature_set == fs].set_index(["model", "repeat"])
@@ -187,7 +180,8 @@ def main():
     best = cvs[cvs.feature_set == "combined"].sort_values("auroc_mean", ascending=False).iloc[0].model
     print(cvs.to_string(index=False))
 
-    # audit 2: leave-one-species-out
+    ################## audit 2 ##################
+    # hold out one species at a time
     loso = []
     for sp in sorted(bins.species.unique()):
         te = (bins.species == sp).to_numpy()
@@ -203,7 +197,8 @@ def main():
                                  auprc=average_precision_score(yt, p) if yt.nunique() == 2 else np.nan))
     pd.DataFrame(loso).to_csv(T / "loso_species.tsv", sep="\t", index=False, float_format="%.4f", lineterminator="\n")
 
-    # audit 3: label permutation null (best combined model, repeat-0 folds)
+    ################## audit 3 ##################
+    # shuffle the labels
     make = models()[best]
     obs = cv[(cv.feature_set == "combined") & (cv.model == best) & (cv.repeat == 0)].auroc.iloc[0]
     rng = np.random.default_rng(SEED)
@@ -216,7 +211,8 @@ def main():
     null.to_csv(T / "permutation_null.tsv", sep="\t", index=False, float_format="%.4f", lineterminator="\n")
     perm_p = (1 + (null.auroc >= obs).sum()) / (1 + len(null))
 
-    # audit 4: SHAP on the tree model fitted to all bins + triage curve on OOF scores
+    ################## audit 4 ##################
+    # shap and the triage curve
     import shap
     tree_name = best if best != "logreg_l2" else "hist_gbm"
     tm = models()[tree_name]()

@@ -1,6 +1,8 @@
 #!/bin/bash
-# step 02 with retries: the WSL VM can die when C: runs out of room for the
-# Windows pagefile; outputs live on E: and 02 resumes from its .done files
+# run step 02, start it again if it dies
+# the WSL machine goes down when C: fills up
+# step 02 picks up where it stopped
+# usage: bash env/run_02_with_retries.sh [manifest] [jobs] [threads]
 MAN=${1:-data/manifest.tsv}; JOBS=${2:-2}; THREADS=${3:-6}
 for i in $(seq 1 15); do
   echo "=== attempt $i $(date +%T)"

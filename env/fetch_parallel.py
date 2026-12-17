@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Download one big file in parallel byte ranges, resuming each part.
-
-The line here drops long connections, so every part retries on its own.
-usage: python env/fetch_parallel.py URL OUT [--parts 12] [--md5 HEX]
-"""
+# download one big file in several pieces at once
+# our connection drops long downloads
+# usage: python env/fetch_parallel.py URL OUT [--parts 12] [--md5 HEX]
 import argparse, hashlib, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 

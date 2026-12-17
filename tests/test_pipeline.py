@@ -1,5 +1,5 @@
-"""Pipeline checks: schema, input pins, leakage, disjoint folds, reproducibility.
-Run from the repo root inside the py env:  pytest -q tests/"""
+# checks on the tables and the folds
+# usage: run from the repo root, pytest -q tests/
 import filecmp, hashlib, importlib.util, subprocess, sys
 from pathlib import Path
 
@@ -83,7 +83,7 @@ def test_folds_isolate_clone_cluster_disjoint(bins):
         assert not set(tr.mob_cluster.astype(str)) & set(te.mob_cluster.astype(str))
         for a in te.isolate.unique():
             assert not clones.get(a, set()) & set(tr.isolate)
-    # every bin is tested exactly once per repeat
+    # each bin tested once a repeat
     t = folds[folds.role == "test"].groupby("repeat").bin_uid.agg(lambda s: s.is_unique and len(s) == len(b))
     assert t.all()
 
@@ -111,6 +111,6 @@ def test_scoring_byte_reproducible(tmp_path, man):
 
 
 def test_readme_matches_results():
-    """README.md is generated from results/; regenerating must not change it."""
+    # writing it again must change nothing
     m = load("06_tests_and_readme.py")
     assert m.render_readme() == (ROOT / "README.md").read_text(encoding="utf-8")

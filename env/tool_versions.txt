@@ -1,0 +1,10 @@
+mob_recon mob_recon 3.1.9 /mnt/e/conda_envs_amrbench/userspace/bin/mob_recon
+mob_typer mob_typer 3.1.9 /mnt/e/conda_envs_amrbench/userspace/bin/mob_typer
+minimap2 2.28-r1209 /mnt/e/conda_envs_amrbench/userspace/bin/minimap2
+mash 2.3 /mnt/e/conda_envs_amrbench/userspace/bin/mash
+python3 Python 3.14.4 /usr/bin/python3
+blastn 2.16.0+ /usr/bin/blastn
+makeblastdb 2.16.0+ /usr/bin/makeblastdb
+amrfinder 4.0.23 /mnt/e/conda_envs_amrbench/userspace/bin/amrfinder
+amrfinder_db 2025-07-16.1
+mobsuite_db Download date: 2026-12-14 (offline init from Zenodo 10304948 data.tar.gz md5 670e293e4ff1918db5b654278a60bea8; taxa.sqlite from NCBI taxdump md5 e82efb4ad5c86639f0b136e31fc21c5d)

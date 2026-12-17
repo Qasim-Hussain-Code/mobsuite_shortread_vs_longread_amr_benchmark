@@ -1,14 +1,7 @@
 #!/usr/bin/env python3
-"""Gate 0 quick CV check on the pilot bins.
-
-Does a small set of short-read-observable features predict
-broken_or_arg_misattributed better than log10(bin length) + GC alone?
-
-Folds: isolates split into 5 groups; any training bin whose MOB cluster also
-occurs in the test fold is dropped (isolate- and cluster-disjoint). 20
-repeats with different isolate shuffles; out-of-fold scores pooled per repeat.
-Model: L2 logistic regression on standardised features.
-"""
+# gate 0: a quick check on the pilot bins
+# do the features beat length and GC
+# usage: python scripts/gate0_cv_check.py --bins results/gate0/bin_outcomes.tsv
 import argparse, json, sys
 from pathlib import Path
 

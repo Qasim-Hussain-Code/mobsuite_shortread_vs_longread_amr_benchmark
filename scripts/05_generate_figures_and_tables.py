@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Step 05: six 300-DPI figures and the summary tables behind them.
-
-Every figure is drawn from a TSV in results/tables/ (written here or by
-steps 03-04), so each number in a figure can be checked in a table.
-
-  fig1_cohort.png                 cohort_summary.tsv
-  fig2_reconstruction_strata.png  reconstruction_by_strata.tsv
-  fig3_arg_mdr.png                arg_localization_summary.tsv, mdr_breakup_by_strata.tsv
-  fig4_mobility.png               mobility_concordance.tsv
-  fig5_controlomics.png           cv_summary.tsv, loso_species.tsv, permutation_null.tsv
-  fig6_shap_triage.png            shap_importance.tsv, triage_curve.tsv
-"""
+# step 05: the six figures and the tables behind them
+# each one is drawn from a tsv, so the numbers check out
+# usage: python scripts/05_generate_figures_and_tables.py
 import argparse
 from pathlib import Path
 
@@ -21,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-# validated categorical palette (dataviz reference, light mode), fixed order
+# colours stay in this order
 C = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 OUTCOMES = ["correct_single_unit", "split", "merge", "hybrid", "partial", "missed"]
@@ -42,7 +33,7 @@ def tsv(df, path):
 
 
 def stacked(ax, table, cats, title):
-    """100% stacked horizontal bars, n per bar written at the right."""
+    # stacked bars, n written on the right
     left = np.zeros(len(table))
     tot = table[cats].sum(axis=1).to_numpy()
     for i, c in enumerate(cats):
@@ -71,7 +62,8 @@ def main():
     mdr = pd.read_csv(T / "mdr_colocalization.tsv", sep="\t")
     bins = pd.read_csv(T / "bin_outcomes.tsv", sep="\t")
 
-    # ---- Fig 1 cohort
+    ################## figure 1 ##################
+    # what is in the cohort
     coh = man.groupby("species").agg(isolates=("isolate", "size"), truth_plasmids=("n_truth_plasmids", "sum")).reset_index()
     sz = pd.crosstab(plas.species, plas.size_class).reindex(columns=SIZE_ORDER, fill_value=0)
     coh = coh.merge(sz.reset_index(), on="species", how="left").fillna(0)
@@ -101,7 +93,8 @@ def main():
     fig.savefig(F / "fig1_cohort.png")
     plt.close(fig)
 
-    # ---- Fig 2 reconstruction outcome by stratum
+    ################## figure 2 ##################
+    # how the plasmids came out, by group
     strata = []
     plas["reference_db"] = plas.truth_in_refdb.map({1: "in MOB-suite DB", 0: "not in DB"})
     for col, order in [("size_class", SIZE_ORDER), ("arg_status", ["ARG+", "ARG-"]),
@@ -127,7 +120,8 @@ def main():
     fig.savefig(F / "fig2_reconstruction_strata.png")
     plt.close(fig)
 
-    # ---- Fig 3 ARG compartmentalisation + MDR breakup
+    ################## figure 3 ##################
+    # where the amr genes ended up
     det = args[args.status != "not_detected_in_draft"]
     asum = pd.crosstab(det.truth_compartment, det.status)
     asum = asum.reset_index()
@@ -181,7 +175,8 @@ def main():
     fig.savefig(F / "fig3_arg_mdr.png")
     plt.close(fig)
 
-    # ---- Fig 4 mobility concordance (sequential single hue)
+    ################## figure 4 ##################
+    # mobility calls, truth against draft
     mob = pd.read_csv(T / "mobility_concordance.tsv", sep="\t", index_col=0)
     cls = ["conjugative", "mobilizable", "non-mobilizable"]
     mob = mob.reindex(index=[c for c in cls if c in mob.index], columns=[c for c in cls if c in mob.columns], fill_value=0)
@@ -202,7 +197,8 @@ def main():
     fig.savefig(F / "fig4_mobility.png")
     plt.close(fig)
 
-    # ---- Fig 5 Controlomics audits
+    ################## figure 5 ##################
+    # the audits on the model
     cvs = pd.read_csv(T / "cv_summary.tsv", sep="\t")
     loso = pd.read_csv(T / "loso_species.tsv", sep="\t")
     null = pd.read_csv(T / "permutation_null.tsv", sep="\t")
@@ -243,7 +239,8 @@ def main():
     fig.savefig(F / "fig5_controlomics.png")
     plt.close(fig)
 
-    # ---- Fig 6 SHAP + triage curve
+    ################## figure 6 ##################
+    # shap and the triage curve
     imp = pd.read_csv(T / "shap_importance.tsv", sep="\t")
     cur = pd.read_csv(T / "triage_curve.tsv", sep="\t")
     fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw=dict(width_ratios=[1, 1.1]))

@@ -1,5 +1,5 @@
 {
-  "description": "How short-read MOB-recon distorts the AMR plasmid picture against closed long-read/hybrid genomes (ARG misattribution, MDR co-localization breakup, mobility discordance), plus an explainable triage model for which plasmid bins need Nanopore re-sequencing.",
+  "description": "What short read plasmid bins get wrong about AMR, against closed genomes of the same isolates, and which bins to sequence again",
   "topics": [
     "plasmids",
     "antimicrobial-resistance",

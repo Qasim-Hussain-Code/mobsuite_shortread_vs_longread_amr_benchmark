@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Step 02: annotate truth and draft assemblies.
-
-Truth (closed genome):   MOB-typer per plasmid replicon, AMRFinderPlus.
-Draft (Illumina only):   MOB-recon (bins + MOB-typer per bin), AMRFinderPlus,
-                         blastn of contigs vs the MOB-suite repetitive-element
-                         DB (IS / transposase / Tn hits, used as a feature).
-Link between the two:    minimap2 asm5 of draft contigs onto truth replicons.
-
-Outputs land in work/<isolate>/{truth,draft}/. A finished step leaves a
-.done file, so re-running only does what is missing.
-Run inside the tools env (WSL):  python scripts/02_run_mobsuite_and_amr.py --manifest data/manifest_pilot.tsv --jobs 3
-"""
+# step 02: run the tools on both assemblies
+# a finished step leaves a .done file
+# usage: run it inside WSL through env/run_in_tools.sh, see env/run_02_with_retries.sh
 import argparse, csv, glob, os, shutil, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -45,7 +36,7 @@ def repetitive_db():
 
 
 def split_fasta(src, outdir, keep):
-    """Write one FASTA per record whose header passes keep(); used for plasmids."""
+    # one fasta per plasmid
     outdir.mkdir(parents=True, exist_ok=True)
     paths, name, seq = [], None, []
 
@@ -74,7 +65,8 @@ def process(row, threads, rep_db):
     log = w / "commands.log"
     org = ["--organism", AMR_ORGANISM[sp]] if sp in AMR_ORGANISM else []
 
-    # truth: MOB-typer on each plasmid replicon
+    ################## closed genome ##################
+    # mob_typer on every plasmid
     def truth_mobtyper():
         plas = split_fasta(truth, t / "plasmids", lambda n: "|plasmid_" in n)
         rows = []
@@ -93,7 +85,8 @@ def process(row, threads, rep_db):
     step(t / ".amr.done", lambda: run(["amrfinder", "-n", truth, *org, "--threads", threads,
                                        "-o", t / "amrfinder.tsv"], log))
 
-    # draft: MOB-recon, AMRFinderPlus, IS blast, contig mapping
+    ################## short read draft ##################
+    # bins, amr genes, IS, contig mapping
     def mobrecon():
         out = d / "mob_recon"
         if out.exists():
