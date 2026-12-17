@@ -8,8 +8,7 @@ The pipeline:
 - matches every predicted bin to the closed plasmids on exact 21-mer containment
 - follows each AMR gene from the closed genome to where the draft puts it
 - trains three model families on short read features, with isolate, clone and cluster disjoint folds
-- draws the figures and writes this README from the tables
-
+  
 ## Result
 
 MOB-recon rebuilds 67.2 per cent (256 of 381, 95 per cent interval 62.3 to 71.7) of the closed plasmids as one correct bin. Size barely moves that share, from 65.3 per cent to 71.3 per cent across the three size classes. What changes is how it fails. 47 of the 176 plasmids under 20 kb are missed outright. None of the 111 over 100 kb are missed, but 31 come back split or part of a bin.
