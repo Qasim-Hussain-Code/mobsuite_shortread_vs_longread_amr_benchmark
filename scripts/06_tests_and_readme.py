@@ -65,7 +65,7 @@ def render_readme():
     L.append("- matches every predicted bin to the closed plasmids on exact 21-mer containment")
     L.append("- follows each AMR gene from the closed genome to where the draft puts it")
     L.append("- trains three model families on short read features, with isolate, clone and cluster disjoint folds")
-    L.append("- draws the figures and writes this README from the tables\n")
+    L.append("  ")
 
     L.append("## Result\n")
     L.append(f"MOB-recon rebuilds {rate(s, 'correct_single_unit')} of the closed plasmids as one correct bin. "
