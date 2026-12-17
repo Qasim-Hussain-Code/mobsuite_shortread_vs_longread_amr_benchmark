@@ -26,8 +26,8 @@ def rate(s, stem):
             f"{100 * float(s[f'{stem}_rate_lo95']):.1f} to {100 * float(s[f'{stem}_rate_hi95']):.1f})")
 
 
-SPECIES_LABEL = {"Ecoli": "E. coli", "Kpneumoniae": "K. pneumoniae", "Senterica": "S. enterica",
-                 "Abaumannii": "A. baumannii", "Efaecium": "E. faecium"}
+SPECIES_LABEL = {"Ecoli": "*E. coli*", "Kpneumoniae": "*K. pneumoniae*", "Senterica": "*S. enterica*",
+                 "Abaumannii": "*A. baumannii*", "Efaecium": "*E. faecium*"}
 
 
 def render_readme():
@@ -110,7 +110,7 @@ def render_readme():
     L.append("## Data\n")
     L.append("| dataset | what is used | source |")
     L.append("| --- | --- | --- |")
-    L.append(f"| PlasEval | {int(n_src.get('PlasEval', 0))} E. coli, the hybrid assembly as truth and the Unicycler "
+    L.append(f"| PlasEval | {int(n_src.get('PlasEval', 0))} *E. coli*, the hybrid assembly as truth and the Unicycler "
              "short read assembly as the draft | Zenodo 10.5281/zenodo.13117709 |")
     L.append(f"| plASgraph2 | {int(n_src.get('plASgraph2', 0))} isolates, the Unicycler short read graph as the draft "
              "| github.com/fmfi-compbio/plasgraph2-datasets |")
@@ -177,7 +177,7 @@ def render_readme():
              f"already in the MOB-suite reference database, which flatters the method, and the numbers above are "
              f"also given split on that")
     L.append("- containment is computed on exact 21-mers, the quantity mash screen estimates, not the estimate")
-    L.append(f"- the cohort is {sp_line}, so the non-Enterobacteriaceae numbers rest on few isolates")
+    L.append(f"- the cohort is {sp_line}, so the non-*Enterobacteriaceae* numbers rest on few isolates")
     L.append("- this measures what MOB-recon does to one short read assembler on this cohort, it does not show "
              "what a plasmid does in a patient\n")
 

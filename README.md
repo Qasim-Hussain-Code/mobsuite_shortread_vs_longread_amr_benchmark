@@ -17,7 +17,7 @@ The AMR picture moves with it. 10.1 per cent (51 of 504, 95 per cent interval 7.
 
 A plasmid the reference database already knows is easier. Of the 150 plasmids within a mash distance of 0.001 of a MOB-suite entry, 79.3 per cent come out correct, against 59.3 per cent of the 231 that are not. A benchmark on known plasmids reads better than the method is.
 
-The triage model separates the bins that went wrong. 431 bins went into it, 200 of them broken or carrying a misplaced gene. The short read features reach an AUROC of 0.842 (95 per cent interval 0.840 to 0.846), bin length and GC alone 0.705 (95 per cent interval 0.669 to 0.727). Shuffling the labels 100 times gives 0.494 on average (p = 0.010). With a whole species held out it runs from 0.69 on E. faecium to 0.87 on A. baumannii.
+The triage model separates the bins that went wrong. 431 bins went into it, 200 of them broken or carrying a misplaced gene. The short read features reach an AUROC of 0.842 (95 per cent interval 0.840 to 0.846), bin length and GC alone 0.705 (95 per cent interval 0.669 to 0.727). Shuffling the labels 100 times gives 0.494 on average (p = 0.010). With a whole species held out it runs from 0.69 on *E. faecium* to 0.87 on *A. baumannii*.
 
 Ranking whole isolates is a different question, and there the features add nothing. Sequencing the quarter the model ranks highest recovers 43.5 per cent of the broken bins, bin length and GC alone 45.0 per cent, a random order 29.5 per cent. The gain is in picking the bin, not the isolate.
 
@@ -29,11 +29,11 @@ Every number above is a row in `results/tables/`, and `results/checksums.tsv` pi
 
 | dataset | what is used | source |
 | --- | --- | --- |
-| PlasEval | 51 E. coli, the hybrid assembly as truth and the Unicycler short read assembly as the draft | Zenodo 10.5281/zenodo.13117709 |
+| PlasEval | 51 *E. coli*, the hybrid assembly as truth and the Unicycler short read assembly as the draft | Zenodo 10.5281/zenodo.13117709 |
 | plASgraph2 | 83 isolates, the Unicycler short read graph as the draft | github.com/fmfi-compbio/plasgraph2-datasets |
 | NCBI | the closed genome of each plASgraph2 BioSample | NCBI Datasets, assembly level Complete Genome |
 
-The cohort is 134 isolates (67 E. coli, 29 S. enterica, 29 K. pneumoniae, 7 A. baumannii, 2 E. faecium). Every replicon of a closed genome has to be circular and its chromosome at least 1 Mb, which left out 23 further isolates, with their reason in `data/manifest_rejected.tsv`. Every file is pinned by SHA-256 in `data/manifest.tsv`. The plASgraph2 drafts and their NCBI closed genomes are the same BioSample, not the same assembly run.
+The cohort is 134 isolates (67 *E. coli*, 29 *S. enterica*, 29 *K. pneumoniae*, 7 *A. baumannii*, 2 *E. faecium*). Every replicon of a closed genome has to be circular and its chromosome at least 1 Mb, which left out 23 further isolates, with their reason in `data/manifest_rejected.tsv`. Every file is pinned by SHA-256 in `data/manifest.tsv`. The plASgraph2 drafts and their NCBI closed genomes are the same BioSample, not the same assembly run.
 
 ## Directory structure
 
@@ -88,7 +88,7 @@ python scripts/06_tests_and_readme.py
 - the truth comes from two sources, 51 of the 134 pairs a hybrid assembly and the rest an NCBI closed genome of the same BioSample
 - 150 of the 381 closed plasmids are already in the MOB-suite reference database, which flatters the method, and the numbers above are also given split on that
 - containment is computed on exact 21-mers, the quantity mash screen estimates, not the estimate
-- the cohort is 67 E. coli, 29 S. enterica, 29 K. pneumoniae, 7 A. baumannii, 2 E. faecium, so the non-Enterobacteriaceae numbers rest on few isolates
+- the cohort is 67 *E. coli*, 29 *S. enterica*, 29 *K. pneumoniae*, 7 *A. baumannii*, 2 *E. faecium*, so the non-*Enterobacteriaceae* numbers rest on few isolates
 - this measures what MOB-recon does to one short read assembler on this cohort, it does not show what a plasmid does in a patient
 
 ## Citation
