@@ -1,5 +1,3 @@
-# MOB-suite short read against long read AMR benchmark
-
 A benchmark that asks how far the plasmid picture from a short read assembly differs from the closed genome of the same isolate, and what that does to the AMR risk read off it. It runs MOB-recon, MOB-typer and AMRFinderPlus on both assemblies of 134 public isolates, and trains a model that flags the plasmid bins worth sequencing again.
 
 ## Overview
