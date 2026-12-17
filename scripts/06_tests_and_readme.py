@@ -52,7 +52,7 @@ def render_readme():
                 f"{cv.loc[fs, 'auroc_lo95']:.3f} to {cv.loc[fs, 'auroc_hi95']:.3f})")
 
     L = []
-    L.append("# MOB-suite short read against long read AMR benchmark\n")
+    # no title line, github shows the repository name already
     L.append("A benchmark that asks how far the plasmid picture from a short read assembly differs from the "
              "closed genome of the same isolate, and what that does to the AMR risk read off it. It runs "
              "MOB-recon, MOB-typer and AMRFinderPlus on both assemblies of "
