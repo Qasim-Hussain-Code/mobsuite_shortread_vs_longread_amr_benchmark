@@ -1,0 +1,6 @@
+species	isolates	truth_plasmids	<20kb	20-100kb	>100kb	predicted_bins	truth_args
+Abaumannii	7	12	7	4	1	24	72
+Ecoli	67	225	116	54	55	227	160
+Efaecium	2	4	1	1	2	8	11
+Kpneumoniae	29	80	29	21	30	95	283
+Senterica	29	60	23	14	23	77	407

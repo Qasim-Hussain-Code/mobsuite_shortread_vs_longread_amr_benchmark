@@ -1,0 +1,12 @@
+metric	value
+best_model	random_forest
+shap_model	random_forest
+n_bins	431
+n_positive	200
+n_isolates	131
+n_clonal_pairs	66
+combined_auroc_repeat0	0.8676
+permutation_p	0.0099
+null_auroc_mean	0.4942
+null_auroc_95pct	0.554
+errors_recovered_top25pct_isolates	0.435

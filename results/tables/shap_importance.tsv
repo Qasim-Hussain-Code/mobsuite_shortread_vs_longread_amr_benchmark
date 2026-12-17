@@ -1,0 +1,12 @@
+feature	mean_abs_shap	model
+mash_neighbor_distance	0.12502	random_forest
+has_rep_marker	0.07531	random_forest
+ARG_count_in_bin	0.05411	random_forest
+log10_bin_length	0.05220	random_forest
+IS_transposase_count_per_10kb	0.03965	random_forest
+GC_content	0.03871	random_forest
+has_oriT	0.03358	random_forest
+n_contigs_in_bin	0.02665	random_forest
+is_single_contig	0.02534	random_forest
+has_mob_marker	0.02176	random_forest
+total_predicted_plasmids_in_isolate	0.01427	random_forest

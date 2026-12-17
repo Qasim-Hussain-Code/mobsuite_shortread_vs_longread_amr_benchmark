@@ -1,0 +1,10 @@
+feature_set	model	auroc_mean	auroc_sd	auprc_mean	auprc_sd	prevalence	auroc_lo95	auroc_hi95	delta_auroc_vs_lengthGC	delta_auroc_min_over_repeats	delta_auprc_vs_lengthGC
+combined	hist_gbm	0.8492	0.0082	0.8552	0.0064	0.4640	0.8395	0.8592	0.1708	0.1421	0.1282
+combined	logreg_l2	0.8375	0.0123	0.8366	0.0215	0.4640	0.8245	0.8519	0.3367	0.3096	0.3861
+combined	random_forest	0.8649	0.0048	0.8694	0.0061	0.4640	0.8584	0.8696	0.1594	0.1415	0.1246
+length_GC	hist_gbm	0.6784	0.0251	0.7271	0.0142	0.4640	0.6422	0.7033			
+length_GC	logreg_l2	0.5007	0.0220	0.4505	0.0157	0.4640	0.4770	0.5221			
+length_GC	random_forest	0.7054	0.0245	0.7448	0.0136	0.4640	0.6686	0.7273			
+triage_only	hist_gbm	0.8431	0.0038	0.8546	0.0049	0.4640	0.8395	0.8482	0.1647	0.1345	0.1275
+triage_only	logreg_l2	0.8426	0.0100	0.8391	0.0224	0.4640	0.8335	0.8559	0.3418	0.3111	0.3886
+triage_only	random_forest	0.8422	0.0025	0.8544	0.0047	0.4640	0.8398	0.8456	0.1368	0.1176	0.1095

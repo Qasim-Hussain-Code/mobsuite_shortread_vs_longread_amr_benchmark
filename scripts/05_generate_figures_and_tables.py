@@ -213,7 +213,7 @@ def main():
     ax[0].set_xticks(range(len(MODELS)), ["LogReg", "HistGB", "RF"])
     ax[0].set_ylim(0.3, 1)
     ax[0].set_ylabel("CV AUROC (mean ± SD, 5 repeats)")
-    ax[0].legend(fontsize=6.5, loc="upper left")
+    ax[0].legend(fontsize=6.5, loc="lower right")
     ax[0].grid(axis="x", visible=False)
     ax[0].set_title("a  Feature sets", loc="left", fontsize=8.5)
     best = key["best_model"]
@@ -234,7 +234,7 @@ def main():
                fontsize=6.5, ha="right" if obs > 0.75 else "left")
     ax[2].set_xlabel("AUROC, shuffled labels")
     ax[2].set_ylabel("permutations")
-    ax[2].set_title(f"c  {len(null)}-label permutation null", loc="left", fontsize=8.5)
+    ax[2].set_title("c  Permutation null", loc="left", fontsize=8.5)
     fig.tight_layout()
     fig.savefig(F / "fig5_controlomics.png")
     plt.close(fig)

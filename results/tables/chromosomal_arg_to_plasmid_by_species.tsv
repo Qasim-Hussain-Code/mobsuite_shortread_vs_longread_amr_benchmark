@@ -1,0 +1,6 @@
+species	n_chromosomal_args	n_to_plasmid_bin	rate
+Abaumannii	61	25	0.4098
+Ecoli	30	17	0.5667
+Efaecium	4	0	0.0000
+Kpneumoniae	120	15	0.1250
+Senterica	97	69	0.7113

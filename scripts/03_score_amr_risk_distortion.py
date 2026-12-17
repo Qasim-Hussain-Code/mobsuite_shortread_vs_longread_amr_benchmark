@@ -269,8 +269,9 @@ def main():
         (cache / f"{iso}.done").touch()
 
     def collect(name):
-        got = [pd.read_csv(cache / f"{i}.{name}.tsv", sep="\t") for i in man.isolate]
-        got = [d for d in got if len(d)]
+        # an isolate with nothing to report leaves an empty file
+        got = [pd.read_csv(p, sep="\t") for i in man.isolate
+               for p in [cache / f"{i}.{name}.tsv"] if p.stat().st_size > 1]
         return pd.concat(got, ignore_index=True) if got else pd.DataFrame()
     plas, bins, args, mdr = [collect(n) for n in names]
     for df, name in [(plas, "plasmid_outcomes"), (bins, "bin_outcomes"), (args, "arg_localization"), (mdr, "mdr_colocalization")]:

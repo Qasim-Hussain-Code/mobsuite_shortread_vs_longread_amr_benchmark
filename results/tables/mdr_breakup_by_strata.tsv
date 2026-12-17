@@ -1,0 +1,8 @@
+stratum	level	n_multi_arg_plasmids	n_breakup	breakup_rate
+species	Ecoli	21	5	0.2381
+species	Efaecium	1	0	0.0000
+species	Kpneumoniae	24	17	0.7083
+species	Senterica	27	16	0.5926
+size_class	20-100kb	22	10	0.4545
+size_class	>100kb	51	28	0.5490
+all	all	73	38	0.5205

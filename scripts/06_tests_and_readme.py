@@ -23,7 +23,11 @@ def rate(s, stem):
     # the rate with its interval, from summary.tsv
     hits, n = int(s[f"{stem}_hits"]), int(s[f"{stem}_n"])
     return (f"{pct(hits / n)} ({hits} of {n}, 95 per cent interval "
-            f"{pct(s[f'{stem}_rate_lo95'])} to {pct(s[f'{stem}_rate_hi95'])})")
+            f"{100 * float(s[f'{stem}_rate_lo95']):.1f} to {100 * float(s[f'{stem}_rate_hi95']):.1f})")
+
+
+SPECIES_LABEL = {"Ecoli": "E. coli", "Kpneumoniae": "K. pneumoniae", "Senterica": "S. enterica",
+                 "Abaumannii": "A. baumannii", "Efaecium": "E. faecium"}
 
 
 def render_readme():
@@ -36,8 +40,11 @@ def render_readme():
     best = k["best_model"]
     cv = cvs[cvs.model == best].set_index("feature_set")
     sizes = st[st.stratum == "size_class"].set_index("level")
+    loso = pd.read_csv(T / "loso_species.tsv", sep="\t")
+    loso = loso[(loso.feature_set == "combined") & (loso.model == best)]
     refdb = st[st.stratum == "reference_db"].set_index("level")
-    sp_line = ", ".join(f"{int(r.isolates)} {r.species}" for r in coh.itertuples())
+    sp_line = ", ".join(f"{int(r.isolates)} {SPECIES_LABEL.get(r.species, r.species)}"
+                        for r in coh.sort_values("isolates", ascending=False).itertuples())
     n_src = man.source.value_counts()
 
     def auroc(fs):
@@ -61,30 +68,41 @@ def render_readme():
     L.append("- draws the figures and writes this README from the tables\n")
 
     L.append("## Result\n")
-    L.append(f"Of {int(s['n_truth_plasmids'])} closed plasmids, MOB-recon rebuilds {rate(s, 'correct_single_unit')} "
-             f"as one correct bin. The rest are split over bins, merged with another plasmid, mixed with chromosome, "
-             f"or missed. Size decides much of it: "
-             + ", ".join(f"{pct(sizes.loc[lv, 'frac_correct'])} of the {int(sizes.loc[lv, 'n'])} plasmids {lv}"
-                         for lv in ["<20kb", "20-100kb", ">100kb"] if lv in sizes.index) + ".\n")
+    L.append(f"MOB-recon rebuilds {rate(s, 'correct_single_unit')} of the closed plasmids as one correct bin. "
+             f"Size barely moves that share, from "
+             f"{pct(sizes.frac_correct.min())} to {pct(sizes.frac_correct.max())} across the three size classes. "
+             f"What changes is how it fails. "
+             f"{int(sizes.loc['<20kb', 'missed'])} of the {int(sizes.loc['<20kb', 'n'])} plasmids under 20 kb are "
+             f"missed outright. None of the {int(sizes.loc['>100kb', 'n'])} over 100 kb are missed, but "
+             f"{int(sizes.loc['>100kb', 'split']) + int(sizes.loc['>100kb', 'partial'])} come back split or "
+             f"part of a bin.\n")
     L.append(f"The AMR picture moves with it. {rate(s, 'arg_compartmentalization_error')} of plasmid AMR genes "
-             f"land on a chromosomal or unbinned contig, {rate(s, 'chromosomal_arg_false_plasmid')} of chromosomal "
-             f"AMR genes are put in a plasmid bin, and {rate(s, 'mdr_colocalization_breakup')} of plasmids carrying "
-             f"two or more AMR genes have those genes broken apart. The mobility call differs for "
-             f"{rate(s, 'mobility_discordance')} of the plasmids a draft recovers.\n")
-    L.append(f"A plasmid the reference database already knows is easier. "
-             f"{pct(refdb.loc['in MOB-suite DB', 'frac_correct'])} of the "
-             f"{int(refdb.loc['in MOB-suite DB', 'n'])} plasmids within a mash distance of 0.001 of a MOB-suite entry "
-             f"come out correct, against {pct(refdb.loc['not in DB', 'frac_correct'])} of the "
-             f"{int(refdb.loc['not in DB', 'n'])} that are not in it, so a benchmark on known plasmids alone reads "
-             f"better than the method is.\n")
-    L.append(f"The triage model separates the bins that went wrong. On {int(k['n_bins'])} bins, "
-             f"{int(k['n_positive'])} of them broken or carrying a misplaced gene, the short read features reach an "
-             f"AUROC of {auroc('triage_only')} against {auroc('length_GC')} for bin length and GC alone, and "
-             f"{auroc('combined')} for both together. Shuffling the labels "
+             f"land on a chromosomal or unbinned contig. The other direction is worse: "
+             f"{rate(s, 'chromosomal_arg_false_plasmid')} of chromosomal AMR genes are put in a plasmid bin. "
+             f"Of the plasmids carrying two or more AMR genes, {rate(s, 'mdr_colocalization_breakup')} have those "
+             f"genes broken apart. The mobility call differs for {rate(s, 'mobility_discordance')} of the plasmids "
+             f"a draft recovers.\n")
+    L.append(f"A plasmid the reference database already knows is easier. Of the "
+             f"{int(refdb.loc['in MOB-suite DB', 'n'])} plasmids within a mash distance of 0.001 of a MOB-suite "
+             f"entry, {pct(refdb.loc['in MOB-suite DB', 'frac_correct'])} come out correct, against "
+             f"{pct(refdb.loc['not in DB', 'frac_correct'])} of the {int(refdb.loc['not in DB', 'n'])} that are "
+             f"not. A benchmark on known plasmids reads better than the method is.\n")
+    cur = pd.read_csv(T / "triage_curve.tsv", sep="\t")
+    at25 = {r: g.loc[(g.frac_isolates_resequenced - 0.25).abs().idxmin(), "frac_errors_recovered"]
+            for r, g in cur.groupby("ranking")}
+    L.append(f"The triage model separates the bins that went wrong. {int(k['n_bins'])} bins went into it, "
+             f"{int(k['n_positive'])} of them broken or carrying a misplaced gene. The short read features reach "
+             f"an AUROC of {auroc('triage_only')}, bin length and GC alone {auroc('length_GC')}. "
+             f"Shuffling the labels "
              f"{len(pd.read_csv(T / 'permutation_null.tsv', sep=chr(9)))} times gives "
-             f"{float(k['null_auroc_mean']):.3f} on average (p = {float(k['permutation_p']):.3f}). Sequencing the "
-             f"quarter of isolates the model ranks highest recovers {pct(k['errors_recovered_top25pct_isolates'])} "
-             f"of the broken bins.\n")
+             f"{float(k['null_auroc_mean']):.3f} on average (p = {float(k['permutation_p']):.3f}). With a whole "
+             f"species held out it runs from "
+             f"{loso.auroc.min():.2f} on {SPECIES_LABEL.get(loso.loc[loso.auroc.idxmin(), 'held_out_species'])} to "
+             f"{loso.auroc.max():.2f} on {SPECIES_LABEL.get(loso.loc[loso.auroc.idxmax(), 'held_out_species'])}.\n")
+    L.append(f"Ranking whole isolates is a different question, and there the features add nothing. Sequencing the "
+             f"quarter the model ranks highest recovers {pct(at25['random_forest:combined'])} of the broken bins, "
+             f"bin length and GC alone {pct(at25['random_forest:length_GC'])}, a random order "
+             f"{pct(at25['random'])}. The gain is in picking the bin, not the isolate.\n")
     L.append("![What MOB-recon does to the closed plasmids, by size, AMR carriage, taxon and reference database]"
              "(results/figures/fig2_reconstruction_strata.png)\n")
     L.append("Every number above is a row in `results/tables/`, and `results/checksums.tsv` pins each table.\n")
@@ -100,9 +118,9 @@ def render_readme():
     L.append("")
     rej = pd.read_csv(ROOT / "data" / "manifest_rejected.tsv", sep="\t")
     L.append(f"The cohort is {len(man)} isolates ({sp_line}). Every replicon of a closed genome has to be circular "
-             f"and its chromosome at least 1 Mb, which left out {len(rej)} further isolates, listed with their reason "
-             f"in `data/manifest_rejected.tsv`. The size and SHA-256 of every file are in `data/manifest.tsv`. The "
-             f"plASgraph2 drafts and their NCBI closed genomes are the same BioSample, not the same assembly run.\n")
+             f"and its chromosome at least 1 Mb, which left out {len(rej)} further isolates, with their reason in "
+             f"`data/manifest_rejected.tsv`. Every file is pinned by SHA-256 in `data/manifest.tsv`. The plASgraph2 "
+             f"drafts and their NCBI closed genomes are the same BioSample, not the same assembly run.\n")
 
     L.append("## Directory structure\n")
     L.append("```text")
@@ -135,13 +153,11 @@ def render_readme():
     L.append("python scripts/05_generate_figures_and_tables.py")
     L.append("python scripts/06_tests_and_readme.py")
     L.append("```\n")
-    L.append("- the tools go under `/mnt/e/conda_envs_amrbench/userspace` as plain files, no conda and no sudo, "
-             "and `env/mob_init_offline.sh` builds the MOB-suite databases from the downloaded archive")
+    L.append("- the tools go under `/mnt/e/conda_envs_amrbench/userspace` as plain files, no conda and no sudo")
     L.append("- step 02 took 11 h of running time on our laptop (WSL2 with 6 GB of memory, 2 isolates at a "
-             "time), step 03 STEP03HOURS, and the rest minutes")
+             "time), step 03 about 1 h 20 min, and the rest minutes")
     L.append("- steps 02 and 03 pick up where they stopped, so a run that dies costs one isolate")
-    L.append("- `--mode pilot` fetches 20 isolates over the five species, a quick first look, and "
-             "`scripts/gate0_cv_check.py` is the check we ran on it before scaling up")
+    L.append("- `--mode pilot` fetches 20 isolates over the five species, a quick first look")
     L.append("- every script prints its options with `--help`\n")
 
     L.append("## Output\n")
@@ -155,13 +171,12 @@ def render_readme():
     L.append("")
 
     L.append("## Limitations\n")
-    L.append(f"- the drafts are Unicycler assemblies of real Illumina reads, but they come from two sources, so "
-             f"{int(n_src.get('PlasEval', 0))} of the {len(man)} pairs are a hybrid truth and the rest an NCBI "
-             f"closed genome of the same BioSample")
-    L.append(f"- only {int(s['n_truth_plasmids_in_refdb'])} of the {int(s['n_truth_plasmids'])} closed plasmids are "
-             f"outside the MOB-suite reference database, so the harder half of the question rests on fewer plasmids")
-    L.append("- containment is computed on exact 21-mers rather than a mash sketch, which is the quantity mash "
-             "screen estimates, not the estimate itself")
+    L.append(f"- the truth comes from two sources, {int(n_src.get('PlasEval', 0))} of the {len(man)} pairs a "
+             f"hybrid assembly and the rest an NCBI closed genome of the same BioSample")
+    L.append(f"- {int(s['n_truth_plasmids_in_refdb'])} of the {int(s['n_truth_plasmids'])} closed plasmids are "
+             f"already in the MOB-suite reference database, which flatters the method, and the numbers above are "
+             f"also given split on that")
+    L.append("- containment is computed on exact 21-mers, the quantity mash screen estimates, not the estimate")
     L.append(f"- the cohort is {sp_line}, so the non-Enterobacteriaceae numbers rest on few isolates")
     L.append("- this measures what MOB-recon does to one short read assembler on this cohort, it does not show "
              "what a plasmid does in a patient\n")
@@ -182,13 +197,13 @@ def render_readme():
     L.append("- Wick RR, Judd LM, Gorrie CL, Holt KE. Unicycler: resolving bacterial genome assemblies from short "
              "and long sequencing reads. PLOS Computational Biology 2017;13(6):e1005595. "
              "doi:10.1371/journal.pcbi.1005595")
-    L.append("- Sielemann J, et al. PlasEval: a framework for comparing and evaluating plasmid detection tools. "
-             "bioRxiv 2024. doi:10.1101/2024.07.31.605986")
-    L.append("- Sielemann J, Sielemann K, Chauve C, Brinkmann A. plASgraph2: using graph neural networks to detect "
-             "plasmid contigs from an assembly graph. Frontiers in Microbiology 2023;14:1267695. "
+    L.append("- Mane A, Sanderson H, White AP, Zaheer R, Beiko RG, Chauve C. PlasEval: a framework for comparing "
+             "and evaluating plasmid detection tools. BMC Bioinformatics 2024. doi:10.1186/s12859-024-05941-0")
+    L.append("- Sielemann J, Sielemann K, Brejova B, Vinar T, Chauve C. plASgraph2: using graph neural networks to "
+             "detect plasmid contigs from an assembly graph. Frontiers in Microbiology 2023;14:1267695. "
              "doi:10.3389/fmicb.2023.1267695")
     L.append("- Lundberg SM, Lee SI. A unified approach to interpreting model predictions. Advances in Neural "
-             "Information Processing Systems 2017;30:4765-4774.\n")
+             "Information Processing Systems 2017;30:4765-4774. arXiv:1705.07874\n")
 
     L.append("## Licence\n")
     L.append("The code is under the MIT licence, see `LICENSE`. The PlasEval assemblies are CC BY 4.0, the "
@@ -207,7 +222,10 @@ def main():
     pd.DataFrame(rows, columns=["file", "sha256"]).to_csv(ROOT / "results" / "checksums.tsv", sep="\t", index=False,
                                                           lineterminator="\n")
     if not a.no_tests:
-        sys.exit(subprocess.run([sys.executable, "-m", "pytest", "-q", str(ROOT / "tests")]).returncode)
+        # keep pytest off C:, it is full here
+        tmp = ROOT / "work" / "pytest_tmp"
+        sys.exit(subprocess.run([sys.executable, "-m", "pytest", "-q", str(ROOT / "tests"),
+                                 "--basetemp", str(tmp)]).returncode)
 
 
 if __name__ == "__main__":

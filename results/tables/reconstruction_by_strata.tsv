@@ -1,0 +1,10 @@
+stratum	level	correct_single_unit	split	merge	hybrid	partial	missed	n	frac_correct
+size_class	<20kb	115	3	7	1	3	47	176	0.6534
+size_class	20-100kb	67	19	3	1	3	1	94	0.7128
+size_class	>100kb	74	21	6	0	10	0	111	0.6667
+arg_status	ARG+	64	23	5	1	6	1	100	0.6400
+arg_status	ARG-	192	20	11	1	10	47	281	0.6833
+taxon_group	Enterobacteriaceae	241	43	16	1	16	48	365	0.6603
+taxon_group	non_Enterobacteriaceae	15	0	0	1	0	0	16	0.9375
+reference_db	in MOB-suite DB	119	15	10	1	3	2	150	0.7933
+reference_db	not in DB	137	28	6	1	13	46	231	0.5931
