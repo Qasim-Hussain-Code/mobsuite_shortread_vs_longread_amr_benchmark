@@ -1,0 +1,4 @@
+model	auroc_mean	auroc_sd	auprc_mean	auprc_sd	n_bins	n_positive	n_isolates
+combined	0.5662	0.0549	0.5629	0.0455	53	22	19
+length_GC	0.4223	0.0569	0.4082	0.0650	53	22	19
+triage_only	0.5477	0.0607	0.5276	0.0509	53	22	19

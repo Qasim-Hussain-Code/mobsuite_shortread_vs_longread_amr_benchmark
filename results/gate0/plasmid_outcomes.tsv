@@ -1,0 +1,50 @@
+isolate	species	taxon_group	plasmid	accession	length	size_class	n_args	arg_status	best_bin	CR	CA	n_bins_holding_10pct	outcome	truth_mobility	truth_mash_db_distance	truth_in_refdb	draft_mobility
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	plasmid_1	NZ_CP035044.1	12952	<20kb	1	ARG+	AC160	0.9192	1	1	correct_single_unit	mobilizable	0	1	mobilizable
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	plasmid_1	NZ_CP035052.1	74091	20-100kb	2	ARG+	AB082	0.9691	0.8726	1	correct_single_unit	conjugative	0	1	conjugative
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	plasmid_2	NZ_CP035053.1	10967	<20kb	0	ARG-	AC160	0.8986	1	1	correct_single_unit	mobilizable	0	1	mobilizable
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	plasmid_1	NZ_CP069852.1	8731	<20kb	0	ARG-	AC163	0.9977	0.7713	1	hybrid	non-mobilizable	2.38274e-05	1	non-mobilizable
+Ecoli_SAMN32247303	Ecoli	Enterobacteriaceae	plasmid_1	hyb2	194207	>100kb	0	ARG-	AA178	0.9579	1	1	correct_single_unit	conjugative	0.0023533	0	conjugative
+Ecoli_SAMN32247335	Ecoli	Enterobacteriaceae	plasmid_1	hyb2	95774	20-100kb	0	ARG-	AA378	0.9386	1	1	correct_single_unit	non-mobilizable	0.0284057	0	non-mobilizable
+Ecoli_SAMN32247335	Ecoli	Enterobacteriaceae	plasmid_2	hyb3	70710	20-100kb	0	ARG-	AA329	0.9754	1	1	correct_single_unit	conjugative	0.0224927	0	conjugative
+Ecoli_SAMN32247335	Ecoli	Enterobacteriaceae	plasmid_3	hyb4	17269	<20kb	0	ARG-	AA378	0.0008	0.0001	0	missed	non-mobilizable	0.119909	0	not_recovered
+Ecoli_SAMN32247335	Ecoli	Enterobacteriaceae	plasmid_4	hyb5	5569	<20kb	0	ARG-	AB443	0.9964	1	1	correct_single_unit	mobilizable	0.000705841	1	mobilizable
+Ecoli_SAMN32247335	Ecoli	Enterobacteriaceae	plasmid_5	hyb6	5386	<20kb	0	ARG-		0	0	0	missed	non-mobilizable	0.295981	0	not_recovered
+Ecoli_SAMN32247335	Ecoli	Enterobacteriaceae	plasmid_6	hyb7	2089	<20kb	0	ARG-	AC748	0.9904	1	1	correct_single_unit	non-mobilizable	0.000458924	1	non-mobilizable
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	plasmid_1	hyb2	159736	>100kb	7	ARG+	AA176	0.9703	1	1	correct_single_unit	conjugative	0.00123693	0	conjugative
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	plasmid_2	hyb3	94382	20-100kb	0	ARG-	AA378	0.9932	0.9895	1	correct_single_unit	non-mobilizable	0.0189925	0	non-mobilizable
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	plasmid_3	hyb4	32950	20-100kb	0	ARG-	AB233	0.9994	1	1	correct_single_unit	conjugative	0.000119496	1	conjugative
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	plasmid_4	hyb5	5386	<20kb	0	ARG-		0	0	0	missed	non-mobilizable	0.295981	0	not_recovered
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	plasmid_5	hyb6	2216	<20kb	0	ARG-		0	0	0	missed	non-mobilizable	0.0615839	0	not_recovered
+Ecoli_SAMN32247400	Ecoli	Enterobacteriaceae	plasmid_1	hyb2	135926	>100kb	0	ARG-	AA175	0.9136	1	1	correct_single_unit	conjugative	0.00210772	0	conjugative
+Ecoli_SAMN32247400	Ecoli	Enterobacteriaceae	plasmid_2	hyb3	2337	<20kb	0	ARG-	AB685	0.0603	0.0923	0	missed	non-mobilizable	0.0852783	0	not_recovered
+Ecoli_SAMN32247400	Ecoli	Enterobacteriaceae	plasmid_3	hyb4	1552	<20kb	0	ARG-	AB685	0.9871	1	1	correct_single_unit	mobilizable	0.000705841	1	mobilizable
+Ecoli_SAMN32247476	Ecoli	Enterobacteriaceae	plasmid_1	hyb2	99244	20-100kb	0	ARG-	AA378	0.996	0.9995	1	correct_single_unit	non-mobilizable	0.0143027	0	non-mobilizable
+Ecoli_SAMN32247476	Ecoli	Enterobacteriaceae	plasmid_2	hyb3	5386	<20kb	0	ARG-		0	0	0	missed	non-mobilizable	0.295981	0	not_recovered
+Ecoli_SAMN32247480	Ecoli	Enterobacteriaceae	plasmid_1	hyb2	193604	>100kb	0	ARG-	AA178	0.9555	1	1	correct_single_unit	conjugative	0.00194597	0	conjugative
+Ecoli_SAMN32247480	Ecoli	Enterobacteriaceae	plasmid_2	hyb3	6655	<20kb	0	ARG-	AA576	0.997	1	1	correct_single_unit	mobilizable	0.0515304	0	mobilizable
+Ecoli_SAMN32247480	Ecoli	Enterobacteriaceae	plasmid_3	hyb4	2096	<20kb	0	ARG-	AB241	0.9905	1	1	correct_single_unit	mobilizable	0.00232584	0	mobilizable
+Ecoli_SAMN32247480	Ecoli	Enterobacteriaceae	plasmid_4	hyb5	1552	<20kb	0	ARG-	AB685	0.9871	1	1	correct_single_unit	mobilizable	0.00393593	0	mobilizable
+Efaecium_SAMN06173336	Efaecium	non_Enterobacteriaceae	plasmid_1	NZ_CP027401.1	159454	>100kb	1	ARG+	AC728	0.9779	0.993	1	correct_single_unit	conjugative	0	1	conjugative
+Kpneumoniae_SAMEA3357010	Kpneumoniae	Enterobacteriaceae	plasmid_1	NZ_CP024543.1	110374	>100kb	0	ARG-	AA033	0.9675	1	1	correct_single_unit	conjugative	0	1	conjugative
+Kpneumoniae_SAMEA3357010	Kpneumoniae	Enterobacteriaceae	plasmid_2	NZ_CP024544.1	71587	20-100kb	0	ARG-	AA435	0.7874	1	2	split	conjugative	0	1	conjugative
+Kpneumoniae_SAMEA3357043	Kpneumoniae	Enterobacteriaceae	plasmid_1	NZ_CP024546.1	110374	>100kb	0	ARG-	AA033	0.9675	1	1	correct_single_unit	conjugative	0	1	conjugative
+Kpneumoniae_SAMEA3357043	Kpneumoniae	Enterobacteriaceae	plasmid_2	NZ_CP024547.1	71587	20-100kb	0	ARG-	AA435	0.7874	1	2	split	conjugative	0	1	conjugative
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	plasmid_1	NZ_CP007729.1	243824	>100kb	6	ARG+	AA275	0.9146	0.7566	1	merge	conjugative	0	1	non-mobilizable
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	plasmid_2	NZ_CP007730.1	113639	>100kb	2	ARG+	AA275	0.5502	0.2145	2	split	conjugative	0	1	non-mobilizable
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	plasmid_3	NZ_CP007728.1	15096	<20kb	1	ARG+	AA941	0.8319	1	1	correct_single_unit	mobilizable	0	1	mobilizable
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	plasmid_1	NZ_CP044034.1	114663	>100kb	2	ARG+	AC125	0.9998	1	1	correct_single_unit	non-mobilizable	0	1	non-mobilizable
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	plasmid_2	NZ_CP044032.1	63589	20-100kb	1	ARG+	AA002	0.9831	1	1	correct_single_unit	conjugative	0	1	conjugative
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	plasmid_1	NZ_CP070038.1	160443	>100kb	0	ARG-	AA816	0.9531	0.8353	1	correct_single_unit	non-mobilizable	0.0148187	0	mobilizable
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	plasmid_2	NZ_CP070039.1	107040	>100kb	0	ARG-	AA816	0.3233	0.2032	3	split	mobilizable	0.0529154	0	mobilizable
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	plasmid_3	NZ_CP070040.1	1917	<20kb	0	ARG-	AB043	0.9896	1	1	correct_single_unit	mobilizable	0.000805673	1	mobilizable
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	plasmid_1	NZ_CP050772.1	199036	>100kb	14	ARG+	AA738	0.9606	0.8665	1	correct_single_unit	non-mobilizable	0.00305472	0	non-mobilizable
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	plasmid_2	NZ_CP050773.1	34285	20-100kb	4	ARG+	AA738	0.9381	0.1414	1	merge	non-mobilizable	0.00666341	0	non-mobilizable
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	plasmid_3	NZ_CP050774.1	4677	<20kb	0	ARG-	AB062	0.9957	1	1	correct_single_unit	mobilizable	0.00144387	0	mobilizable
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	plasmid_4	NZ_CP050775.1	4234	<20kb	0	ARG-	AA575	0.9953	1	1	correct_single_unit	mobilizable	0.00354859	0	mobilizable
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	plasmid_5	NZ_CP050776.1	2677	<20kb	0	ARG-	AA673	0.9925	1	1	correct_single_unit	mobilizable	0.000705841	1	mobilizable
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	plasmid_1	NZ_CP050727.1	147578	>100kb	11	ARG+	AA627	0.4923	1	2	split	conjugative	0.00489536	0	mobilizable
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	plasmid_1	NZ_CP050713.1	106652	>100kb	11	ARG+	AA327	0.9788	1	1	correct_single_unit	conjugative	0.00126265	0	conjugative
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	plasmid_2	NZ_CP050714.1	59372	20-100kb	0	ARG-	AB461	0.9759	1	1	correct_single_unit	non-mobilizable	2.38274e-05	1	non-mobilizable
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	plasmid_3	NZ_CP050715.1	3374	<20kb	0	ARG-	AA163	0.9941	1	1	correct_single_unit	mobilizable	0.00396608	0	mobilizable
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	plasmid_1	NZ_CP050710.1	90315	20-100kb	6	ARG+	AA327	0.9385	1	1	correct_single_unit	conjugative	0.00495906	0	conjugative
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	plasmid_2	NZ_CP050711.1	59372	20-100kb	0	ARG-	AB461	0.9775	1	1	correct_single_unit	non-mobilizable	2.38274e-05	1	non-mobilizable

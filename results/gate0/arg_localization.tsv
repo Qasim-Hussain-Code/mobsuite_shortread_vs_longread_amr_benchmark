@@ -1,0 +1,134 @@
+isolate	species	taxon_group	gene	amr_class	truth_replicon	truth_compartment	draft_compartment	draft_bin	status
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	blaADC-33	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	ant(2'')-Ia	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	aadA2	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	sul1	SULFONAMIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	blaOXA-82	BETA-LACTAM	chromosome	chromosome	plasmid	AE271	chromosomal_arg_to_plasmid
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	blaOXA-23	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	tet(B)	TETRACYCLINE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	ant(3'')-IIa	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238571	Abaumannii	non_Enterobacteriaceae	aph(3')-VIa	AMINOGLYCOSIDE	plasmid_1	plasmid	chromosome		plasmid_arg_to_chromosome
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	blaADC-33	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	aph(3')-VIa	AMINOGLYCOSIDE	chromosome	chromosome			not_detected_in_draft
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	ant(2'')-Ia	AMINOGLYCOSIDE	chromosome	chromosome	plasmid	AB082	chromosomal_arg_to_plasmid
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	aadA2	AMINOGLYCOSIDE	chromosome	chromosome	plasmid	AB082	chromosomal_arg_to_plasmid
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	sul1	SULFONAMIDE	chromosome	chromosome	plasmid	AB082	chromosomal_arg_to_plasmid
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	blaOXA-82	BETA-LACTAM	chromosome	chromosome	plasmid	AE271	chromosomal_arg_to_plasmid
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	tet(B)	TETRACYCLINE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	ant(3'')-IIa	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	blaOXA-23	BETA-LACTAM	plasmid_1	plasmid	plasmid	AB082	correct_plasmid
+Abaumannii_SAMN05238628	Abaumannii	non_Enterobacteriaceae	aph(3')-VIa	AMINOGLYCOSIDE	plasmid_1	plasmid			not_detected_in_draft
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	blaOXA	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	mph(E)	MACROLIDE	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	msr(E)	MACROLIDE/STREPTOGRAMIN	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	armA	AMINOGLYCOSIDE	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	sul1	SULFONAMIDE	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	aadA1	AMINOGLYCOSIDE	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	catB8	PHENICOL	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	aac(6')-Ib'	AMINOGLYCOSIDE	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	aph(3')-Ia	AMINOGLYCOSIDE	chromosome	chromosome	plasmid	AC237	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	tet(B)	TETRACYCLINE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	blaOXA-23	BETA-LACTAM	chromosome	chromosome	plasmid	AC163	chromosomal_arg_to_plasmid
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	ant(3'')-IIa	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Abaumannii_SAMN16357501	Abaumannii	non_Enterobacteriaceae	blaADC-30	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	tet(A)	TETRACYCLINE	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	dfrA5	TRIMETHOPRIM	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	blaTEM-1	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	sul2	SULFONAMIDE	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247396	Ecoli	Enterobacteriaceae	aph(3')-Ia	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA176	correct_plasmid
+Ecoli_SAMN32247480	Ecoli	Enterobacteriaceae	sul2	SULFONAMIDE	chromosome	chromosome	plasmid	AB229	chromosomal_arg_to_plasmid
+Efaecium_SAMN06173336	Efaecium	non_Enterobacteriaceae	msr(C)	MACROLIDE/STREPTOGRAMIN	chromosome	chromosome	chromosome		correct_chromosome
+Efaecium_SAMN06173336	Efaecium	non_Enterobacteriaceae	aac(6')-I	AMINOGLYCOSIDE	chromosome	chromosome	chromosome		correct_chromosome
+Efaecium_SAMN06173336	Efaecium	non_Enterobacteriaceae	tet(M)	TETRACYCLINE	plasmid_1	plasmid	plasmid	AC728	correct_plasmid
+Kpneumoniae_SAMEA3357010	Kpneumoniae	Enterobacteriaceae	oqxB	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357010	Kpneumoniae	Enterobacteriaceae	oqxA	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357010	Kpneumoniae	Enterobacteriaceae	blaSHV-11	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357010	Kpneumoniae	Enterobacteriaceae	fosA	FOSFOMYCIN	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357043	Kpneumoniae	Enterobacteriaceae	oqxB	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357043	Kpneumoniae	Enterobacteriaceae	oqxA	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357043	Kpneumoniae	Enterobacteriaceae	blaSHV-11	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMEA3357043	Kpneumoniae	Enterobacteriaceae	fosA	FOSFOMYCIN	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	fosA	FOSFOMYCIN	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	aadA2	AMINOGLYCOSIDE	chromosome	chromosome			not_detected_in_draft
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	sul1	SULFONAMIDE	chromosome	chromosome			not_detected_in_draft
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	blaSHV-11	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	oqxA	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	oqxB	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	catA1	PHENICOL	plasmid_1	plasmid	plasmid	AA275	correct_plasmid
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	dfrA12	TRIMETHOPRIM	plasmid_1	plasmid	chromosome		plasmid_arg_to_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	aadA2	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA275	correct_plasmid
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	sul1	SULFONAMIDE	plasmid_1	plasmid	plasmid	AA275	correct_plasmid
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	mph(A)	MACROLIDE	plasmid_1	plasmid	plasmid	AA275	correct_plasmid
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	aph(3')-Ia	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA275	correct_plasmid
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	blaKPC-3	BETA-LACTAM	plasmid_2	plasmid	plasmid	AA275	correct_plasmid
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	blaTEM-1	BETA-LACTAM	plasmid_2	plasmid	chromosome		plasmid_arg_to_chromosome
+Kpneumoniae_SAMN01057614	Kpneumoniae	Enterobacteriaceae	aac(6')-Ib	AMINOGLYCOSIDE	plasmid_3	plasmid	chromosome		plasmid_arg_to_chromosome
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	fosA	FOSFOMYCIN	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	oqxB19	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	oqxA	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	blaSHV-1	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	dfrA50	TRIMETHOPRIM	plasmid_1	plasmid	plasmid	AC125	correct_plasmid
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	blaTEM-210	BETA-LACTAM	plasmid_1	plasmid	plasmid	AC125	correct_plasmid
+Kpneumoniae_SAMN11056346	Kpneumoniae	Enterobacteriaceae	blaOXA-48	BETA-LACTAM	plasmid_2	plasmid	plasmid	AA002	correct_plasmid
+Kpneumoniae_SAMN16357459	Kpneumoniae	Enterobacteriaceae	fosA5	FOSFOMYCIN	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357459	Kpneumoniae	Enterobacteriaceae	oqxB5	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357459	Kpneumoniae	Enterobacteriaceae	oqxA	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357459	Kpneumoniae	Enterobacteriaceae	blaSHV-11	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	blaSHV-11	BETA-LACTAM	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	fosA5	FOSFOMYCIN	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	oqxB5	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Kpneumoniae_SAMN16357464	Kpneumoniae	Enterobacteriaceae	oqxA	PHENICOL/QUINOLONE	chromosome	chromosome	chromosome		correct_chromosome
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	tet(A)	TETRACYCLINE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	sul1	SULFONAMIDE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	arr-3	RIFAMYCIN	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	catB3	PHENICOL	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	blaOXA-1	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	aac(6')-Ib-cr5	AMINOGLYCOSIDE/QUINOLONE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	aac(3)-IVa	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	aph(4)-Ia	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	sul2	SULFONAMIDE	plasmid_1	plasmid	chromosome		plasmid_arg_to_chromosome
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	floR	PHENICOL	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	blaTEM	BETA-LACTAM	plasmid_1	plasmid			not_detected_in_draft
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	sul2	SULFONAMIDE	plasmid_1	plasmid			not_detected_in_draft
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	blaCTX-M-55	BETA-LACTAM	plasmid_2	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	blaTEM	BETA-LACTAM	plasmid_2	plasmid	chromosome		plasmid_arg_to_chromosome
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	ble	BLEOMYCIN	plasmid_2	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450154	Senterica	Enterobacteriaceae	aph(3')-IIa	AMINOGLYCOSIDE	plasmid_2	plasmid	plasmid	AA738	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	blaTEM-1	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA627	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	mcr-3.1	COLISTIN	plasmid_1	plasmid	chromosome		plasmid_arg_to_chromosome
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	aac(3)-IId	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA323	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	qnrS1	QUINOLONE	plasmid_1	plasmid	plasmid	AA323	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	blaCTX-M-55	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA323	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	catA2	PHENICOL	plasmid_1	plasmid	chromosome		plasmid_arg_to_chromosome
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	sul2	SULFONAMIDE	plasmid_1	plasmid	plasmid	AA627	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA627	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA627	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	tet(A)	TETRACYCLINE	plasmid_1	plasmid	plasmid	AA627	correct_plasmid
+Senterica_SAMN14450168	Senterica	Enterobacteriaceae	floR	PHENICOL	plasmid_1	plasmid	plasmid	AA627	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	sul2	SULFONAMIDE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	aph(3'')-Ib	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	aph(6)-Id	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	tet(A)	TETRACYCLINE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	oqxA2	PHENICOL/QUINOLONE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	oqxB	PHENICOL/QUINOLONE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	ble	BLEOMYCIN	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	aph(3')-IIa	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	fosA3	FOSFOMYCIN	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	blaTEM	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450172	Senterica	Enterobacteriaceae	blaCTX-M-55	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	aph(3')-IIa	AMINOGLYCOSIDE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	ble	BLEOMYCIN	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	oqxB	PHENICOL/QUINOLONE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	oqxA2	PHENICOL/QUINOLONE	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	blaTEM	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA327	correct_plasmid
+Senterica_SAMN14450173	Senterica	Enterobacteriaceae	blaCTX-M-55	BETA-LACTAM	plasmid_1	plasmid	plasmid	AA327	correct_plasmid

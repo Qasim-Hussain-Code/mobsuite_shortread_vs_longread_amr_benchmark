@@ -1,0 +1,10 @@
+# large or regenerable data stays local; manifest.tsv pins it by SHA-256
+data/raw/
+data/truth/
+data/draft/
+work/
+env/install.log
+__pycache__/
+.pytest_cache/
+env/db_init.log
+env/mob_init_offline.log

@@ -1,0 +1,23 @@
+{
+  "description": "How short-read MOB-recon distorts the AMR plasmid picture against closed long-read/hybrid genomes (ARG misattribution, MDR co-localization breakup, mobility discordance), plus an explainable triage model for which plasmid bins need Nanopore re-sequencing.",
+  "topics": [
+    "plasmids",
+    "antimicrobial-resistance",
+    "amr",
+    "mob-suite",
+    "plasmid-reconstruction",
+    "short-read-sequencing",
+    "long-read-sequencing",
+    "nanopore",
+    "hybrid-assembly",
+    "benchmark",
+    "bioinformatics",
+    "genomic-epidemiology",
+    "explainable-ai",
+    "shap",
+    "machine-learning",
+    "amrfinderplus",
+    "reproducible-research"
+  ],
+  "apply_with": "gh repo edit <owner>/mobsuite_shortread_vs_longread_amr_benchmark --description \"$(jq -r .description .github/repo_about.json)\" $(jq -r '.topics[] | \"--add-topic \" + .' .github/repo_about.json)"
+}
