@@ -206,7 +206,7 @@ def render_readme():
              "Information Processing Systems 2017;30:4765-4774. arXiv:1705.07874\n")
 
     L.append("## Licence\n")
-    L.append("The code is under the MIT licence, see `LICENSE`. The PlasEval assemblies are CC BY 4.0, the "
+    L.append("The code is under the MIT licence, see `license`. The PlasEval assemblies are CC BY 4.0, the "
              "plASgraph2 datasets are MIT, and the NCBI genomes are public domain. The licence of every tool is "
              "with the tool, and the versions we used are in `env/tool_versions.txt`.")
     return "\n".join(L) + "\n"
